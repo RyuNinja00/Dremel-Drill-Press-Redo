@@ -1,0 +1,18 @@
+Priority,Measurement,Study value mm,Your value mm,Where to measure
+1,Column OD,25.4,,Main tube in two directions at both bridge heights. Exclude telescoping tube.
+1,Usable straight column height,385,,Table surface to first obstruction. Record bottom obstruction too.
+1,Throat,110,,Vertical tool axis to column axis. Add half column OD to the tool axis to nearest column face distance.
+1,Vise reach closed,119.8,,Fixed jaw gripping face to outermost end of red knob along screw with jaws closed.
+1,Vise reach open,182.8,,Repeat with jaws fully open and record actual gap. Note whether knob moves.
+1,Table width and depth,160 x 164,,Usable flat top only. Also measure distance from spindle projection to all four edges.
+2,Base slot geometry,Illustrative,,Top and underside photos with ruler. Measure centerline endpoints relative to spindle projection plus slot neck and underside pocket.
+2,Fixed jaw datum,12.8,,Outside end of base to inside gripping face along screw direction.
+2,Vise body,101.6 x 57.15 x 30.48,,Exclude screw and removable pins. Measure maximum height with pins separately.
+2,Vise slot pattern,59.94 x 6.10 at 36.58 pitch,,Measure end to end and center to center. Record slot center from fixed end.
+2,Vise screw,9 shaft and 26 knob,,Include center height above underside and knob thickness.
+2,4300 housing,52 diameter proxy,,Photograph both sides with a scale. Measure widths and depths at possible bands. Mark all vents and controls.
+2,4300 axial dimensions,200,,Chuck tip to rear plus nose shoulder location and cord bend room. Include LED ring.
+2,Bit projection,30,,Chuck to tip for shortest and longest intended bits.
+3,Rails,350,,End to first hole at both ends and hole pitch. Confirm block footprint and hole spacing.
+3,Extrusion section,20 x 20,,Record actual slot opening and available uncut lengths.
+3,Return load,Unknown,,Weigh moving parts and tool before choosing springs.

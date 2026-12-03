@@ -1,0 +1,9 @@
+Angle deg,Opening mm,Plunge mm,XY fitted,X mm,Y mm,Solid overlaps in cubic mm including intentional tool contact
+0,30,0,0,0,0,[]
+0,30,50,0,0,0,"[('Spindle pointer', 'Sample workpiece', 49.48)]"
+180,63,0,0,0,0,[]
+90,30,0,0,0,0,"[('Stock column envelope', 'Lead screw envelope', 1354.881), ('Stock column envelope', 'Red handle envelope', 1211.29)]"
+270,5,0,0,0,0,[]
+45,30,25,1,0,0,[]
+0,63,0,1,15,15,[]
+90,63,0,1,0,15,"[('Stock column envelope', 'Lead screw envelope', 1590.099)]"

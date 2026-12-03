@@ -1,0 +1,17 @@
+Group,Quantity,Item,Status
+Reuse,1,220-01 base and column,Measure bolt and socket condition. Preserve complete factory head separately
+Reuse,1,4300-5/40,Shape and retention pending
+Reuse,2,350 mm MGN9 rails with original H blocks,Keep full length
+Reuse,2,2020 uprights,350 mm modeled length each. Do not cut yet
+Reuse,1,ARTYMASTER vise,Confirm screw travel and jaw locations
+Tower,2,Split bridge and cap sets,Clamp force and anti rotation unresolved
+Carriage,1,Backplate,110 x 144 x 8 concept
+Carriage,2,Split tool bands,Envelope only. Positive axial retention required
+Feed,1,Lever with pivot and roller follower,Slot kinematics only. Needs pin retention and stops
+Feed,2,Matched return springs,Space only. Rate and anchors unresolved
+Table,1,Receiver with hollow pivot,Requires axial retention and alignment provision
+Table,1,24 hole rotor,Needs independent rotation brake
+Table,1,Index plunger,Pin shown engaged. Withdrawal mechanism unresolved
+Table,1,Manual carrier with four slot locks,Needs guide registration and retention hardware
+Table,1,Vise fastener set,Confirm vise hole geometry and underside clearance
+Optional,1,XY positioning module,Space allowance only. Omit for direct fit
