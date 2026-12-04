@@ -1,67 +1,56 @@
-# Dremel 220-01 vertical press • Concept 01
+# Dremel 220-01 · Concept 02 hybrid
 
-**[Start with the handoff](HANDOFF.md)** · [Record measurements](Review/Measure-first.csv) · [Parts plan](Review/Parts-plan.csv) · [Research index](Research/Start-here.html)
+**[Resume from the hybrid handoff](HANDOFF.md)** · [Measurement guide](Review/Hybrid-measurements.pdf) · [Enter readings](Review/Hybrid-observations.csv) · [Hardware](Review/Hardware.csv)
 
-![Vertical press with twin guides, handle and indexed vise](Review/Assembly.png)
+![Hybrid using the original feed and two external guides](Review/Assembly.png)
 
-[Download the original concept package](Archives/Dremel-220-Concept-01.zip) or [original research kit](Archives/Dremel-220-01-Design-Kit.zip). For the current project use the files in this repository. Download [Preview.html](Preview.html) as a raw file and open it locally. The original Dremel-Preview.html is identical to Preview.html.
+[Download the hybrid package](Archives/Dremel-Hybrid-02.zip) or inspect the [3D model](CAD/Dremel-Hybrid.glb), [direct STEP](CAD/Hybrid-Direct.step) and [optional XY STEP](CAD/Hybrid-XY.step). Download [Preview.html](Preview.html) as a raw file and open locally to explore the motion. The ZIP contains the original study. This repository also contains the latest handoff and measurement record.
 
+[Original research](Research/Start-here.html) · [Reference photos](References/Vise) · [Concept 01 fallback](Concepts/01/README.md) · [Archives](Archives)
 
-**Layout review only.** Keep the stock press assembled while measuring. Hold off on ordering parts, cutting extrusion, machining, printing load-bearing parts or operating this design.
+**Fit study, not fabrication drawings.** No physical measurements of the press or vise have been supplied. Do not cut extrusion, drill the cup or run a powered prototype from these models. The original Concept 01 remains a separate fallback in [the project repository](https://github.com/RyuNinja00/Dremel-Drill-Press-Redo/tree/2113c931bb250a926c0963b7b136cd8a0757059b). Its replacement head and lever have been superseded for this study.
 
-## Start here
+## Start with the cup
 
-1. Extract the whole ZIP. Open Preview.html in a WebGL-enabled browser. All assets are local. Drag to orbit and scroll to zoom. Choose Vise or Overhead, hide the head, then compare 90° and 270°. Reset returns to the direct mount.
-2. Open CAD/Direct-mount.step in your CAD system. It contains 53 named solids at rest. CAD/XY-space-study.step has 55 including two optional space reservations. The STEP files are static snapshots. In Fusion the editable parameters stay in the supplied Python source. There is no native Fusion timeline or joint solver.
-3. Review/Measure-first.csv records the working assumptions and where to measure. Complete priority 1 first. Photographs with a ruler in the same plane are useful for base slots and curved interfaces. No teardown is needed for this first pass.
-4. Review/Parts-plan.csv is an inventory and open-issues list. The review folder also contains the centering scale PDF, browser screenshots, and collision results.
+1. Open Preview.html locally. Toggle Show retrofit components to compare the stock head with its proposed guides. Choose Coupling and Under cup, then sweep Plunge. Under cup hides the work table for inspection. The preview uses WebGL and has no network dependencies.
+2. Use Review/Hybrid-measurements.pdf before completing the older Measure-first.csv. Sheet 1 covers the cup and stock neck. Sheet 2 covers the available space. Photos of both side windows and the underside are especially valuable. Record any mold seams, flex and fastener locations. All CAD values are assumptions unless identified as owner hardware.
+3. Open CAD/Hybrid-Direct.step in Fusion for the 60-solid assembly. CAD/Hybrid-XY.step includes two extra space reservations. CAD/Dremel-Hybrid.glb is the direct assembly at rest. These are static exports. The source of dimensions is Source/parameters.json and the feature logic is in Source/build.py. No native Fusion timeline or manufacturing files are implied.
 
-## Coordinates and assumptions
+## What moves and why
 
-All lengths are mm. Table surface Z = 0. The spindle projects to X = Y = 0. Positive Y points toward the column. At 0° the knob faces right, at 90° rearward, at 180° left and at 270° forward. A pivot at the spindle projection allows rotation about a selected workpiece center. An offset XY stage moves that pivot away from the spindle. Return both axes to zero to recover the centered arrangement.
+Keep the factory height clamp, angle lock, feed housing, pinion, spring, ram, handle, depth stop, cup and threaded nose retainer. Retain the 4300 in its original interface. The stock assembly is represented by external volumes. The gear train is internal, omitted and unchanged. No new clamp touches the motor housing. The original guide still defines the feed. The retrofit addresses lateral swing at the cup. It cannot correct radial runout in the rotating spindle, tool flex within the cup, or a loose column socket.
 
-The two 350 mm rails with one block each, spare 2020, 4300-5/40, stock 220-01 and ARTYMASTER vise are the hardware inputs. The vise outline, maximum opening and slot dimensions are nominal conversions of the supplied product art. Confirm whether the 1.44 inch dimension actually denotes center spacing. The 9 mm rails use simplified rectangular profiles, nominal 20 × 39.9 × 10 block envelopes and a provisional 15 × 16 mounting grid. Verify both rail ends and screw thread engagement.
+Two split bridges on the main column support two 350 mm 2020 uprights and the owner's two full-length 350 mm MGN9H rails. Spacing is now 156 mm, increased from 90 to reserve space beside the factory head. The bridges sit above and below the original height clamp. Height adjustment range is therefore restricted. Changing working height may require resetting the bridges and alignment. Check the upper tray, cable and hand clearance first. The stock head may still swivel unless its original locks are secure. An additional positive anti-rotation brace has not been detailed.
 
-All other dimensions are provisional. The assumed column is 25.4 mm in diameter, 110 mm behind the spindle. The support socket and diagonal table slots illustrate the interface only. The modeled 90 mm rail spacing and 350 mm uprights avoid cutting either rail. The two split bridges preserve the option of storing the factory head intact. Verify removal path, tube stiffness, clamp load and anti-rotation before detailing the bridges. Real extrusion slots, brackets and rail fasteners may differ.
+The two moving arms, joined by the front crossbar, run on the original rail blocks. A three-piece shoe is intended to wrap the moving cup. Two rear ears clear the neck. The gold pin is on the new shoe, not drilled into the original plastic. It engages the horizontal crossbar slot. That slot transfers vertical movement while giving the pin horizontal freedom and room along the pin axis. It does not eliminate side play by itself. Separate gold wear pads act against the side flats of the shoe. The pad faces must land over sound supported cup material. This is especially uncertain given the large openings visible in [the stock cup](https://mobileimages.lowes.com/productimages/b230f1b0-62a3-49b3-a541-16060b9d1808/46959254_28.jpg).
 
-## Moving head
+The preview moves both systems together ideally. A 6 mm pin in the nominal 6.4 mm high slot allows 0.4 mm of total reversal clearance. The 0.10 mm nominal gap at each pad allows 0.20 mm side travel before counting shoe fit or flex. The 62.4 mm free shoe bore around a 62 mm assumed cup needs clamp closure or fitted inserts. No preload, fastener strength or friction is simulated. There is no claim of a 0.05 mm result. The clamp screws, pad retention, pin support, rail hardware and stop retention require detailing. Retention must remain positive with no interference with the factory nut, ventilation, shaft lock or wrench access.
 
-A right-hand slotted lever drives a roller attached to the backplate. At the assumed 32 mm horizontal distance between pivot and follower the center travels from 40.61 mm radius through 32 mm and out again over a 50 mm plunge. The arm swings about 76 degrees. The slot centerline spans radii 25–49 mm. The preview computes the arm angle at each position. The gold cylinders reserve return spring space and extend with the carriage. At rest the study allows 137 mm between the anchor faces, increasing to 187 mm at full plunge. Those are space allowances only.
+## What decides whether this works
 
-The cylinder for the 4300 is deliberately generic. Actual housing sections, LED ring, shaft lock, air vents, cord, brush access and axial retention require measurement. No collar should be made from this geometry. Resolve tool retention, pivot support, roller and pin retention, mechanical end stops, return forces, bracket fastening and column torque before considering a powered prototype. Plunge is capped at 50 mm in this study. A longer stroke would require new checks. The modeled 98 mm tip height and 55 mm sample top give first contact at 43 mm and 7 mm of simulated penetration at full stroke.
+- First isolate lateral play at the cup and tool relative to the housing, and at the housing relative to the table. Compare like forces at top, middle and bottom. See [Dremel's manual](https://www.dremel.com/storage/en-us/220-01-27507-original%24pdf-246675-en-us.pdf), figures 10 and 16 and page 10, for the original mount and the four factory adjusters. If original adjustment solves the measured play, reconsider the added mass.
+- If the cup is tapered, weak or too open, reject the wraparound shoe. Investigate the existing neck or underside attachment and clearance to the depth rod before adapting it. Do not assume the screw layout matches [legacy page 10](https://c.searspartsdirect.com/mmh/lis_pdf/OWNM/L1003138.pdf#page=10).
+- For a 50 mm stroke the lateral change equals 50 times the tangent of the guide mismatch. At 0.1 degree, 0.087 mm uses almost the whole one-sided gap when aligned at the top. Offset, twist, cup flex and rail-to-rail nonparallelism are extra. Provide adjustable rail alignment, shimmed or yielding pads and verify free movement before trying to tighten the gap. The two rails also require mutual alignment even if the cup is removed.
+- The custom moving structure occupies about 123 cubic centimeters excluding blocks, small hardware and pads. See Return-budget.csv for explicit density scenarios. The 159–417 g range is illustrative. Block and hardware masses are estimates. Weigh both blocks and proposed moving parts. Additional gravity load is mass in kg times 9.81. Add measured rail drag and a margin. The OEM spring's available upward force with the 4300 installed is unknown. A spring that only just returns the stock tool is grounds to pause. Do not rely on the handle feel or convert handle force directly to cup force. If margin is insufficient, evaluate a lighter single-guide follower or independent counterbalance before continuing. Do not open the spring housing.
+- The 350 mm rails and current uprights extend to Z415 mm. The upper bridge spans Z319–343, the lower Z77–101, and the assumed column ends at Z385. With XY, raise the complete head and frame by 24 mm in the model. The upper bridge then ends at 367. The lower block edge at full stroke is Z90.05, about 19 mm above the lower stop. Adjust the anchors to actual available bands. Verify guard, hand, knob, tool and wiring volumes. The 90 degree handle arc shown is an assumption, not a measured rack ratio.
 
-## Manual vise and rotary stage
+## Vise and testing
 
-A 6 mm receiver, 8 mm rotor and 6 mm carrier add 20 mm before the vise. Four carrier slots permit nominal ±16.75 mm travel with 5.5 mm effective followers. A 63 mm jaw range needs 31.5 mm of total correction, leaving limited margin for actual hardware. The fixed jaw moves left by half the increase in jaw opening. The preview combines the two hand adjustments to show the centered result. There is no self-centering drive.
+Concept 01 workholding carries over unchanged. The 20 mm stack retains manual width compensation, 15 degree indexing and a removable carrier. The optional XY layer reserves 24 mm. No automatic centering mechanism is planned. The preview moves the vise as if the user has already set the width scale. The paper scale guide is in Review. A retractable pin, independent rotary brake, hub capture, slide guide and quick registration are still pending. The physical mounting slots are unknown.
 
-The carrier has a 0.5 mm tick pitch for each 1 mm of opening. The rotor carries its index mark. The fixed jaw has a center-zero pattern along its top as a concept for a removable marked strip. Leave the actual vise unmodified. Center the work along the other axis by matching edge readings. Recalibrate with different pads or contacts. For irregular parts use a marked target. The separate PDF has printable scales.
+Both STEP files were reimported and their solid counts and validity checked. Review/Overlap-checks.csv contains 17 sampled poses, including eleven direct-mount strokes at 5 mm intervals. The intentional pointer and sample intersection starts after 43 mm. The 90 degree screw-to-column conflict remains. At 270 degrees the knob points forward. Index-clearance.csv tests 72 plan positions against the column only. No continuous path, support stiffness, loads, fasteners, hand clearances or as-built fit have been certified.
 
-The vise is intended to stay on its removable slotted carrier. The four locks are placeholders. The final slide needs a straight guide, calibrated zero, clamp hardware, and repeatable registration after removal. The 24 holes provide 15° indexing. Only the engaged pin is shown. A retractable pin, captive center bearing, independent rotation lock, base attachment and through-drill protection remain to design. The hollow center alone does not guarantee drill clearance. The XY option adds two 12 mm space envelopes with ±15 mm display travel and assumes the tower can be raised 24 mm. Its guides, locks and drives are pending a height check. Omit both layers for the standard build.
+## Rebuilding
 
-## Verification limits
+Use Python 3.12 with cadquery==2.7.0 and reportlab. From this folder run the following in order.
 
-Both STEP exports were read back in CadQuery and checked for valid individual solids and count. Review/Overlap-checks.csv records pairwise solid intersections in eight sampled configurations. Empty lists mean no positive-volume intersection above the test threshold in that pose. Contact without overlap, preload, misalignment, strength, cable routing, fasteners and continuous sweeps are outside the test. At full stroke the pointer enters the sample as intended. At 90° the vise screw intersects the assumed column. Avoid sweeping through the rear position. To reach 180° from 0°, try the forward arc via 270° in the preview.
-
-Review/Index-clearance.csv checks 24 angles at three openings against the column using conservative rectangular plan envelopes for the screw and knob. Negative results flag interference and do not measure actual penetration depth. The browser repeats that screen with your selected offsets. It cannot certify physical clearance. The preview screenshot in Conflict.png illustrates the problem. The spring envelopes were moved forward 3 mm after an initial interference check. No physical fit, stiffness, repeatability or load tests have taken place.
-
-## Rebuild
-
-Use Python 3.12 and CadQuery 2.7.0. From the extracted folder run these commands in a separate Python environment.
-
-    python -m pip install cadquery==2.7.0
     python Source/build.py
     python Source/check.py
     python Source/sweep.py
+    python Source/estimate.py
+    python Source/glb.py
+    python Source/field.py
 
-Edit Source/parameters.json in millimeters first. Save a copy of this release before regenerating outputs. The scripts replace both STEP files, preview and CSV checks. Screenshots and written notes remain static. Feature details still live in build.py. This is a parameterized study within the current layout, not an automatic redesign for arbitrary input sizes. The check cases assume 50 mm travel, 63 mm maximum opening and 15 mm XY offset. Update test cases when changing those limits. Browser visualization uses the included Three.js r128 under its accompanying MIT license.
+The first command regenerates both STEP files, Preview.html, Moving-volumes.csv and intermediate mesh.json. Subsequent commands regenerate checks, estimates, the GLB and measurement PDF. Screenshots are snapshots. The fixed test angles, cases, collar cutout, heights, pointer and viewing presets require review after changing the layout. The assumed tool radius and cup band are closely coupled. Check that the shoulder and neck still meet correctly after updates. Three.js r128 is bundled under its MIT license. All prior research and archived drawings remain in the Concept 01 repository.
 
-## References
-
-- [Dremel 220-01](https://www.dremel.com/us/en/p/220-01-26150220aa)
-- [Factory illustrations and mounting instructions](https://www.dremel.com/storage/en-us/220-01-27507-original%24pdf-246675-en-us.pdf)
-- [R. G. Sparber's alternative anti-rotation modification](https://rick.sparber.org/DDPF.pdf)
-- ARTYMASTER listing images supplied with the project. No manufacturer CAD was used.
-
-## Optional review tools
-
-From the project root, install Playwright with `python -m pip install playwright` and `python -m playwright install chromium`. Run `python Tools/preview_test.py` to exercise the local preview and refresh the four screenshots under Review. The paper scales can be regenerated with ReportLab by running `python ../Tools/centering_guide.py` from inside Review. The original assembled ZIP downloads remain unchanged.
+For the optional browser test, install Playwright and its Chromium browser and run `python Tools/preview_test.py` from the root. It refreshes the eight review screenshots.

@@ -1,0 +1,4 @@
+Scenario,Frame cm3,Assumed effective density g/cm3,Assumed two blocks g,Assumed pads pin and screws g,Added mass g,Gravity only N,With 1 N example resistance N
+Light print envelope,122.86,0.6,60,25,158.7,1.56,2.56
+Dense polymer envelope,122.86,1.05,60,25,214.0,2.1,3.1
+Solid aluminum envelope,122.86,2.7,60,25,416.7,4.09,5.09

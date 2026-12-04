@@ -43,42 +43,59 @@ def mk():
    z=H+rail_first_hole+20*n;r=r.cut(Y(3.5,10,x,fy-8,z),Y(6,3.6,x,fy-6.6,z))
   add(k+'MGN9 rail proxy',r,'rail','tower')
   for j in [H,H+rail_length-6]:add(k+'travel stop '+str(j),B(20,6,6,x,fy-9.5,j),'gold','tower')
- tip=tip_rest;low=tip+bit_projection;zc=low+86
- plate=B(2*u+20,8,144,0,face-4,zc-72)
+ tip=tip_rest;low=tip+bit_projection;zc=low+cup_center_above_chuck
+ bottom=zc-cup_height/2;top=bottom+cup_height
+ # Factory envelopes. Pinion, return spring and rack teeth remain inside.
+ housing=B(54,46,head_height,0,ram_y+4,head_bottom).cut(Z(18.6,head_height+2,0,ram_y,head_bottom-1),Z(6.8,head_height+2,-19,41,head_bottom-1))
+ add('OEM 220 housing with enclosed feed',housing,'blue','tower')
+ add('OEM height clamp envelope',B(44,2*(t-ram_y-27),58,0,t,head_bottom+16).cut(Z(2*R+.2,61,0,t,head_bottom+15)),'tool','tower')
+ add('OEM height lock',Y(9,21,0,t+(t-ram_y-27),head_bottom+42),'blue','tower')
+ add('OEM plunge ram',Z(18,head_bottom+head_height+stroke+9-top,0,ram_y,top),'rail','head')
+ add('OEM depth rod',Z(6,head_bottom+head_height+stroke+4-top,-19,41,top),'rail','head')
+ add('OEM depth stop',Z(14,7,-19,41,head_bottom+head_height+stroke).cut(Z(6.1,10,-19,41,head_bottom+head_height+stroke-1)),'dark','head')
+ add('OEM cup neck',B(44,35,cup_height,0,42, bottom).cut(Z(cup_diameter,cup_height+2,0,0,bottom-1)),'black','head')
+ add('OEM tool cup',Z(cup_diameter,cup_height,0,0,bottom).cut(Z(2*tool_radius+.6,cup_height+2,0,0,bottom-1)),'dark','head')
+ add('OEM threaded retainer proxy',Z(35,7,0,0,bottom-7).cut(Z(18,10,0,0,bottom-8)),'black','head')
+ add('OEM nose shoulder',Z(2*tool_radius,low+20-bottom,0,0,bottom),'tool','head') if bottom<low+20 else None
+ add('OEM handle pivot',X(13,handle_x-31,27,handle_y,handle_z),'rail','tower')
+ def angle(a):return a.rotate((0,handle_y,handle_z),(1,handle_y,handle_z),-handle_start_deg)
+ add('OEM lever arm',angle(B(8,85,11,handle_x,handle_y-37.5,handle_z-5.5)),'rail','lever')
+ add('OEM hand grip',angle(Y(24,39,handle_x,handle_y-119,handle_z)),'blue','lever')
+ # Rear cutout straddles the cup neck. The holder transfers motion via the front pin.
+ collar=B(86,72,14,0,0,zc-7).cut(Z(cup_diameter+.4,18,0,0,zc-9),B(46,26,18,0,35,zc-9))
+ for x in (-37,37):collar=collar.cut(Y(4.4,76,x,-38,zc))
+ collar=collar.cut(Y(drive_diameter+.15,5.5,0,-37,zc))
+ for n,y0,y1 in [('Front cup shoe',-36,-.4),('Left rear ear',.4,36),('Right rear ear',.4,36)]:
+  a=collar.intersect(B(90,y1-y0,18,0,(y1+y0)/2,zc-9))
+  if 'rear' in n:a=a.intersect(B(44,40,18,22 if 'Right' in n else -22,19,zc-9))
+  add(n,a,'green','head')
+ add('Cup follower pin',Y(drive_diameter,24,0,-56,zc),'gold','head')
+ tie=B(2*u+20,8,16,0,-48,zc-8)
+ cut=B(8,10,slot_height,0,-48,zc-slot_height/2).fuse(*[Y(slot_height,10,x,-53,zc) for x in [-4,4]])
+ tie=tie.cut(cut)
  for i in [-1,1]:
-  x=i*u;k='Left' if i<0 else 'Right'
+  x=i*u;k='Left ' if i<0 else 'Right '
   block=B(20,10,39.9,x,face+5,zc-19.95).cut(B(9.2,7,42,x,fy-3.2,zc-21))
+  shoe=B(24,8,40,x,face-4,zc-20)
   for a in [-7.5,7.5]:
    for b in [-8,8]:
     block=block.cut(Y(3,3.1,x+a,face-.1,zc+b))
-    plate=plate.cut(Y(3.4,10,x+a,back-1,zc+b))
-  add(k+' MGN9H proxy',block,'blue','head')
- for j,h in enumerate([low+34,low+138]):
-  body=B(80,back+34,16,0,(back-34)/2,h-8).cut(Z(tool_radius*2+.4,20,0,0,h-10))
-  for x in [-33,33]:
-   body=body.cut(Y(4.4,back+36,x,-35,h));plate=plate.cut(Y(4.4,10,x,back-1,h))
-  for name,y1,y2 in [(' cradle',.5,back),(' cap',-34,-.5)]:
-   add(['Lower','Upper'][j]+name,body.intersect(B(82,y2-y1,18,0,(y1+y2)/2,h-9)),'green','head')
- add('Carriage backplate',plate,'light','head')
- # Feed link runs outboard of the right extrusion. Local -Y is the handle direction.
- py=by-2;pz=zc-stroke/2;ax=u+28
- add('Feed pivot cheek',B(14,24,28,u+17,py,pz-14).cut(X(8.2,18,u+9,py,pz)),'green','tower')
- add('Fixed pivot pin',X(8,24,u+11,py,pz),'rail','tower')
- add('Carriage follower pin',X(7,28,u+10,face-4,zc),'rail','head')
- add('Follower roller',X(12,10,u+23,face-4,zc).cut(X(7.2,12,u+22,face-4,zc)),'gold','head')
- arm=B(8,160,23,ax,py-68,pz-11.5).cut(X(8.2,10,ax-5,py,pz))
- cut=B(10,24,12.4,ax,py-37,pz-6.2).fuse(X(12.4,10,ax-5,py-25,pz),X(12.4,10,ax-5,py-49,pz))
- arm=arm.cut(cut)
- def tilt(s):return s.rotate((0,py,pz),(1,py,pz),-math.degrees(math.atan2(stroke/2,py-face+4)))
- add('Slotted hand lever',tilt(arm),'blue','lever')
- add('Handle grip envelope',tilt(Y(28,54,ax,py-202,pz)),'dark','lever')
- for sign,side in [(-1,'Left'),(1,'Right')]:
-  sx=sign*(u+7.5);az=H+rail_length-24;bz=zc+60
-  add(side+' top return anchor',B(4.6,fy-back+13,8,sx,(fy+back-13)/2,az),'green','tower')
-  add(side+' lower spring tab',B(6,13,8,sx,back-6.5,bz-8),'green','head')
-  add(side+' return spring clearance',Z(9,az-bz,sx,back-7,bz),'gold','spring')
+    shoe=shoe.cut(Y(3.4,10,x+a,back-1,zc+b))
+  add(k+'MGN9H proxy',block,'blue','guide')
+  add(k+'block plate',shoe,'green','guide')
+  # Each side beam extends from the rail to the removable crossbar.
+  beam=B(14,back+44,16,x,(back-44)/2,zc-8)
+  beam=beam.fuse(B(u-7-47,20,14,i*(u-7+47)/2,0,zc-7))
+  for y in [-26,25]:beam=beam.cut(slot(11,8,x,y,zc-10,20))
+  for a in (-3.5,3.5):
+   tie=tie.cut(Y(3.4,10,x+a,-53,zc));beam=beam.cut(Y(2.6,13,x+a,-45,zc))
+  for b in [-4,4]:
+   shoe=shoe.cut(Y(3.4,10,x,back-1,zc+b));beam=beam.cut(Y(2.6,13,x,back-12,zc+b))
+  add(k+'guide arm',beam,'green','guide')
+  add(k+'lateral wear pad',B(4-pad_gap,16,12,i*(45+pad_gap/2),0,zc-6),'gold','guide')
+ add('Slotted follower crossbar',tie,'green','guide')
  add('4300 tool proxy',Z(tool_radius*2,tool_length-20,0,0,low+20),'tool','head')
- add('Chuck envelope',Z(17,20,0,0,low),'dark','head')
+ add('Chuck envelope',Z(17,bottom-low,0,0,low),'dark','head')
  add('Spindle pointer',Z(3,bit_projection,0,0,tip),'gold','head')
  # XY is a removable space reservation under the common mounting plate
  for i in range(2):
@@ -125,18 +142,23 @@ def mk():
 mk()
 def export():
  for xy in [False,True]:
-  ass=cq.Assembly(name='Vertical press study');count=0
+  ass=cq.Assembly(name='Hybrid 02');count=0
   for n,s,c,k in M:
    if k in ['xstage','ystage'] and not xy:continue
    dz=xy_lift if xy and k not in ['fixed','xstage','ystage'] else 0
    ass.add(s.translate((0,0,dz)),name=n,color=cq.Color(*[int(c[i:i+2],16)/255 for i in [0,2,4]]));count+=1
-  f=out/'CAD'/('XY-space-study.step' if xy else 'Direct-mount.step')
+  f=out/'CAD'/('Hybrid-XY.step' if xy else 'Hybrid-Direct.step')
   ass.export(str(f));re=cq.importers.importStep(str(f));assert len(re.solids().vals())==count and all(s.isValid() for s in re.solids().vals())
   print(f.name,count,flush=True)
  data=[]
  for n,s,c,k in M:
   vs,fs=s.tessellate(.08,.2)
   data.append([n,c,k,[round(i,4) for v in vs for i in v.toTuple()],[i for f in fs for i in f]])
+ with (out/'Review'/'Moving-volumes.csv').open('w',newline='') as file:
+  w=csv.writer(file);w.writerow(['Component','Net proxy volume cm3','Group'])
+  for n,s,c,k in M:
+   if k=='guide' or any(x in n for x in ['cup shoe','rear ear','follower pin']):w.writerow([n,round(s.Volume()/1000,3),k])
+ (out/'mesh.json').write_text(json.dumps(data,separators=(',',':')))
  html=(src/'template.html').read_text().replace('@CONFIG@',json.dumps(p)).replace('@GEOM@',json.dumps(data,separators=(',',':'))).replace('@THREE@',(src/'three.min.js').read_text())
  (out/'Preview.html').write_text(html)
 if __name__=='__main__':export()
